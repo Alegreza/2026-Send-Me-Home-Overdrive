@@ -6,6 +6,9 @@ class Control{
         static void opupdate();
         static void opinit();
         static void debug();
+        static void cascadeControl();
+        static void cascadeDrop();
+        static void intakeControl();
     private:
         static double drive_control_map(double input);
         static double boundBy(double l, double r, double value);

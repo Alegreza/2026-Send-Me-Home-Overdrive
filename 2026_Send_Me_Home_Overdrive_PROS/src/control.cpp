@@ -7,6 +7,8 @@ void Control::opinit() {
     controller.clear();
     leftDrive.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
     rightDrive.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    
 }
 
 double Control::drive_control_map(double input) {
@@ -21,6 +23,24 @@ double Control::drive_control_map(double input) {
         ans = (input + 16) / 111.0;
     }
     return ans;
+}
+
+void Control::cascadeControl() {
+    
+    cascade.move_voltage(controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1) ? 12000 
+    : controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2) ? -12000 
+    : 0);
+    
+}
+
+void Control::cascadeDrop() {
+    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+}
+
+void Control::intakeControl() {
+    intake.move_voltage(controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1) ? 12000 
+    : controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2) ? -12000 
+    : 0);
 }
 
 double Control::boundBy(double l, double r, double value) {
@@ -187,5 +207,7 @@ void Control::opupdate(){
     //Control::curvatureDrive();
     Control::arcadeDrive();
     Control::controls();
+    Control::cascadeControl();
+    Control::intakeControl();
     
 }

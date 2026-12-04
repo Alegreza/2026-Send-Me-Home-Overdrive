@@ -3,13 +3,15 @@
 #include "main.h"
 #include "pros/adi.hpp"
 
-
+//general control 
 extern pros::Controller controller;
 extern pros::MotorGroup leftDrive;
 extern pros::MotorGroup rightDrive;
 
+//motor headers
 extern pros::Motor intake;
 extern pros::Motor conveyer;
+extern pros::Motor cascade;
 extern pros::Motor outtakelow;
 extern pros::Motor outtakehigh;
 
