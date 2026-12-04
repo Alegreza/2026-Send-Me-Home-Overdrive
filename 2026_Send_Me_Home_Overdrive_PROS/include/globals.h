@@ -13,6 +13,7 @@ extern pros::Motor intake;
 extern pros::Motor conveyer;
 extern pros::Motor cascade;
 extern pros::Motor outtakelow;
+extern pros::Motor claw;
 extern pros::Motor outtakehigh;
 
 extern pros::ADIDigitalOut matchload;

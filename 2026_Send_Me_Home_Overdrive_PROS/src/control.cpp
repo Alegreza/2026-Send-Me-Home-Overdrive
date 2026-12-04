@@ -43,6 +43,12 @@ void Control::intakeControl() {
     : 0);
 }
 
+void Control::clawControl() {
+    claw.move_voltage(controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1) ? 12000 
+    : controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2) ? -12000 
+    : 0);
+}
+
 double Control::boundBy(double l, double r, double value) {
     value = fmax(l, value);
     value = fmin(r, value);
@@ -208,6 +214,5 @@ void Control::opupdate(){
     Control::arcadeDrive();
     Control::controls();
     Control::cascadeControl();
-    Control::intakeControl();
-    
+    Control::clawControl();
 }
