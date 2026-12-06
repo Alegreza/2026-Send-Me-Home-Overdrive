@@ -84,32 +84,32 @@ void Autonomous::RedDriveMech() {
     
     chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
-    
-    
-    leftDrive.move_voltage(8000);
-    rightDrive.move_voltage(8000);
-    pros::delay(300);
+    claw.move_voltage(-12000);
+    leftDrive.move_voltage(4000);
+    rightDrive.move_voltage(4000);
+    pros::delay(600);
+    leftDrive.move_voltage(0);
+    rightDrive.move_voltage(0);
+    pros::delay(500);
+    leftDrive.move_voltage(-4500);
+    rightDrive.move_voltage(-4500);
+    pros::delay(1200);
     leftDrive.move_voltage(0);
     rightDrive.move_voltage(0);
     pros::delay(400);
-    leftDrive.move_voltage(-9000);
-    rightDrive.move_voltage(-9000);
-    pros::delay(800);
+    leftDrive.move_voltage(4000);
+    rightDrive.move_voltage(4000);
+    pros::delay(600);
     leftDrive.move_voltage(0);
     rightDrive.move_voltage(0);
-    pros::delay(400);
-    leftDrive.move_voltage(8000);
-    rightDrive.move_voltage(8000);
-    pros::delay(300);
-    leftDrive.move_voltage(0);
-    rightDrive.move_voltage(0);
-    pros::delay(400);
-    leftDrive.move_voltage(-9000);
-    rightDrive.move_voltage(-9000);
-    pros::delay(800);
+    pros::delay(500);
+    leftDrive.move_voltage(-4500);
+    rightDrive.move_voltage(-4500);
+    pros::delay(1200);
+    claw.move_voltage(0);
     leftDrive.move_voltage(5000);
     rightDrive.move_voltage(5000);
-    pros::delay(300);
+    pros::delay(600);
 
     // leftDrive.move_voltage(0);
     // rightDrive.move_voltage(0);

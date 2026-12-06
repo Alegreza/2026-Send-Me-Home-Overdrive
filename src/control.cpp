@@ -47,7 +47,7 @@ void Control::cascadeDrop() {
 // }
 
 void Control::clawControl() {
-    claw.move_voltage(controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1) ? 12000 
+    claw.move_voltage(controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1) ? 8000 
     : controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2) ? -12000 
     : 0);
 }
