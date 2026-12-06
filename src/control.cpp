@@ -2,8 +2,11 @@
 #include "globals.h"
 #include "main.h"
 
+
+
 void Control::opinit() {
     //controller
+
     controller.clear();
     leftDrive.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
     rightDrive.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
@@ -27,8 +30,8 @@ double Control::drive_control_map(double input) {
 
 void Control::cascadeControl() {
     
-    cascade.move_voltage(controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1) ? 12000 
-    : controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2) ? -12000 
+    cascade.move_voltage(controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2) ? 8000 
+    : controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1) ? -12000
     : 0);
     
 }
@@ -37,16 +40,25 @@ void Control::cascadeDrop() {
     cascade.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 }
 
-void Control::intakeControl() {
-    intake.move_voltage(controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1) ? 12000 
-    : controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2) ? -12000 
+// void Control::intakeControl() {
+//     intake.move_voltage(controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1) ? 12000 
+//     : controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2) ? -12000 
+//     : 0);
+// }
+
+void Control::clawControl() {
+    claw.move_voltage(controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1) ? 12000 
+    : controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2) ? -12000 
     : 0);
 }
 
-void Control::clawControl() {
-    claw.move_voltage(controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1) ? 12000 
-    : controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2) ? -12000 
-    : 0);
+void Control::reverse()
+{
+    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B) && pros::c::millis() - reverseBuffer > (500))
+    {
+        reversed = !reversed;
+        reverseBuffer = pros::c::millis();
+    }
 }
 
 double Control::boundBy(double l, double r, double value) {
@@ -88,6 +100,9 @@ void Control::directiontankdrive(int direction) {
 }
 
 void Control::arcadeDrive(){
+
+    reverse();
+
     double forward = Control::drive_control_map(controller.get_analog(ANALOG_LEFT_Y));
     double turn = Control::drive_control_map(controller.get_analog(ANALOG_RIGHT_X));
     double left=forward*500+turn*(300+forward*100);
@@ -112,12 +127,26 @@ void Control::arcadeDrive(){
         right=-600;
         left-=df;
     }
-    leftDrive.move_velocity(Control::boundBy(-600,600,left));
-    rightDrive.move_velocity(Control::boundBy(-600,600,right));
+
+    left = Control::boundBy(-600, 600, left);
+    right = Control::boundBy(-600, 600, right);
+
+    if (forward == 0 && turn == 0) {
+        // sticks centered: stop using the drivetrain's brake mode (coast/brake)
+        leftDrive.brake();
+        rightDrive.brake();
+    } else {
+        // 600 -> 12000 mV (full power)
+        
+        leftDrive.move_voltage((reversed ? right : left) * 20);
+        rightDrive.move_voltage((reversed ? left : right) * 20);
+    }
+
     /*
     if(turn==0&&forward==0){
         DriveTrain::stopLeft();
         DriveTrain::stopRight();
+
     }
     */
 }

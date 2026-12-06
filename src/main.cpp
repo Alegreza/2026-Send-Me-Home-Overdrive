@@ -37,8 +37,10 @@ void initialize() {
     }
     chassis.calibrate();
     chassis.setPose({0,0,0});
-    chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD); //resist movement when no joystick
-    
+    chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE); //resist movement when no joystick
+    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    claw.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+
     // optical.set_led_pwm(100); <--optical sensor (will be put in later)
     pros::Task printPoseTask(Autonomous::constantlyPrintPose);  //multithreading: constantly print position, seperate from main code.*/
 

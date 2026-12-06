@@ -11,7 +11,7 @@ extern pros::MotorGroup rightDrive;
 //motor headers
 extern pros::Motor intake;
 extern pros::Motor conveyer;
-extern pros::Motor cascade;
+extern pros::MotorGroup cascade;
 extern pros::Motor outtakelow;
 extern pros::Motor claw;
 extern pros::Motor outtakehigh;
@@ -28,5 +28,8 @@ extern lemlib::Chassis chassis;
 
 extern pros::Optical optical;
 
+//variables
+extern bool reversed;
+extern long reverseBuffer;
 extern bool teamRed;
 extern int move; //give +1 or -1, so that they can change the direction 
