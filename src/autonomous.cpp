@@ -5,6 +5,8 @@
 
 auto &outbput = std::cout;
 
+//NOTE: IAN PLS FIX THE AUTON PLS ITS NOT WORKING
+
 void Autonomous::constantlyPrintPose() {
     while (true) {
         pros::lcd::print(0, "x: %f", chassis.getPose().x);
