@@ -22,4 +22,8 @@ class Control{
         static void directionarcadeDrive(int direction);
         static void directionlemlibsinglstickarcadeDrive(int direction);
         static void curvatureDrive();
+        static void reverse();
+
+        //variables
+
 };

@@ -9,7 +9,7 @@ class Autonomous{
         static void constantlyPrintPose();
         static void RedDriveMech();
         static void BlueDriveMech();
-        static void move(int time);
+        static void move(double time);
         static void stop();
         static void IntakeMech();
         static void outtaketomid();

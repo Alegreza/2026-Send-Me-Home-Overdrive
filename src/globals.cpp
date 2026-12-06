@@ -7,15 +7,15 @@ const int UNDEF = 50;
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 //drivetrain
-pros::MotorGroup leftDrive({-1, -2, -19}, pros::MotorGears::blue);
-pros::MotorGroup rightDrive({4, 5, 6}, pros::MotorGears::blue);
+pros::MotorGroup leftDrive({-4, -5, -6}, pros::MotorGears::blue);
+pros::MotorGroup rightDrive({1, 2, 19}, pros::MotorGears::blue);
 
 //motor ports
 pros::Imu inertial(12);
 
 pros::Motor intake(7);
 pros::Motor claw(8);
-pros::Motor cascade(11);
+pros::MotorGroup cascade({13, -14});
 pros::Rotation verticalEnc(9);
 pros::Rotation horizontalEnc(10);
 pros::adi::DigitalOut matchload('A');
@@ -25,7 +25,11 @@ lemlib::TrackingWheel horizontal(&horizontalEnc, lemlib::Omniwheel::NEW_2, 0.5);
 
 //global vars
 bool teamRed = true;
+bool reversed = false;
+long reverseBuffer = 0;
+
 int move = 1;
+
 
 // drivetrain settings
 lemlib::Drivetrain drivetrain(&leftDrive, // left motor group

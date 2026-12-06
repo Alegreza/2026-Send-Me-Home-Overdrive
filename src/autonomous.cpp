@@ -62,62 +62,91 @@ void Autonomous::tuneLateralPID() {
 
 void Autonomous::RedDriveMech() {
 
-    move(-1);
-    pros::delay(50);
-    stop();
+    // move(-1);
+    // pros::delay(50);
+    // stop();
 
-    move(1);
-    pros::delay(500);
+    // move(1);
+    // pros::delay(500);
 
-    move(-1);
-    pros::delay(350);
+    // move(-1);
+    // pros::delay(350);
 
-    move(1);
-    pros::delay(500);
+    // move(1);
+    // pros::delay(500);
 
-    move(-1);
-    pros::delay(350);
+    // move(-1);
+    // pros::delay(350);
 
-    stop();
+    // stop();
     
+    chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
+    
+    
+    leftDrive.move_voltage(8000);
+    rightDrive.move_voltage(8000);
+    pros::delay(300);
+    leftDrive.move_voltage(0);
+    rightDrive.move_voltage(0);
+    pros::delay(400);
+    leftDrive.move_voltage(-9000);
+    rightDrive.move_voltage(-9000);
+    pros::delay(800);
+    leftDrive.move_voltage(0);
+    rightDrive.move_voltage(0);
+    pros::delay(400);
+    leftDrive.move_voltage(8000);
+    rightDrive.move_voltage(8000);
+    pros::delay(300);
+    leftDrive.move_voltage(0);
+    rightDrive.move_voltage(0);
+    pros::delay(400);
+    leftDrive.move_voltage(-9000);
+    rightDrive.move_voltage(-9000);
+    pros::delay(800);
+    leftDrive.move_voltage(5000);
+    rightDrive.move_voltage(5000);
+    pros::delay(300);
 
-
-
-    // leftDrive.move_voltage(-60000);
-    // rightDrive.move_voltage(-50000);
-    // pros::delay(200);
     // leftDrive.move_voltage(0);
     // rightDrive.move_voltage(0);
-    // pros::delay(200);
-    // leftDrive.move_voltage(60000);
-    // rightDrive.move_voltage(50000);
-    // pros::delay(300);
-    // leftDrive.move_voltage(0);
-    // rightDrive.move_voltage(0);
-    // pros::delay(200);
-    // leftDrive.move_voltage(-60000);
-    // rightDrive.move_voltage(-50000);
-    // pros::delay(300);
-    // leftDrive.move_voltage(0);
-    // rightDrive.move_voltage(0);
-    // pros::delay(200);
-    // leftDrive.move_voltage(60000);
-    // rightDrive.move_voltage(50000);
-    // pros::delay(300);
-    // leftDrive.move_voltage(0);
-    // rightDrive.move_voltage(0);
-    // pros::delay(200);
+    // pros::delay(400);
 
-    // leftDrive.move_voltage(-60000);
-    // rightDrive.move_voltage(-50000);
+    // leftDrive.move_voltage(5000);
+    // rightDrive.move_voltage(5000);
+    // pros::delay(500);
+
+    // leftDrive.move_voltage(5000);
     // pros::delay(300);
 
+    // cascade.move_voltage(-12000);
+    // pros::delay(300);
+    // cascade.move_voltage(0);
+    // pros::delay(300);
+
+    // leftDrive.move_voltage(0);
+    // rightDrive.move_voltage(0);
+
+    // cascade.move_voltage(7000);
+    // pros::delay(500);
+    // cascade.move_voltage(0);
+    // pros::delay(500);
+
+    // leftDrive.move_voltage(-3000);
+    // rightDrive.move_voltage(-3000);
+    // claw.move_voltage(6000);
+    // pros::delay(500);
+
+    leftDrive.move_voltage(0);
+    rightDrive.move_voltage(0);
+    
+    chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
 }
 
-void Autonomous::move(int multiplier) {
-    leftDrive.move_voltage(multiplier*60000);
-    rightDrive.move_voltage(multiplier*50000);
+void Autonomous::move(double multiplier) {
+    leftDrive.move_voltage(multiplier*12000);
+    rightDrive.move_voltage(multiplier*10000);
 }
 
 void Autonomous::stop() {
